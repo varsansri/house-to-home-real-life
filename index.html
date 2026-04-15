@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I Made a House, She Made a Home — Real Life Edition — DTB Academy</title>
+<meta name="description" content="Is your place just a house or a real home? Take the real-life home checklist and get your Home Score. Emotional, beautiful, and shareable.">
+<meta name="keywords" content="house vs home, what makes a house a home, home checklist, real home feeling, cozy home ideas, home transformation, house to home">
+<link rel="canonical" href="https://varsansri.github.io/house-to-home-real-life/">
+<meta property="og:title" content="I Made a House, She Made a Home — Real Life Edition">
+<meta property="og:description" content="Score your real home. Is your space just walls and furniture, or somewhere that truly feels like home? Take the checklist.">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "House vs Home Real Life Checker",
+  "url": "https://varsansri.github.io/house-to-home-real-life/",
+  "description": "Emotional checklist scoring whether your real home has warmth, personality, and love beyond just structure",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Any",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+}
+</script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0a0f;--surface:#111118;--border:rgba(255,255,255,0.08);
+  --text:#efefef;--muted:#6b6b80;--radius:14px;
+  --structure:#4a9eff;--warmth:#f5a623;--love:#ff80ab;--soul:#a8f040;
+}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;min-height:100vh;padding-bottom:60px;}
+.wrap{max-width:520px;margin:0 auto;padding:16px 12px}
+.header{text-align:center;padding:20px 0 18px}
+.logo{display:inline-block;background:rgba(255,128,171,0.1);border:1px solid rgba(255,128,171,0.3);color:#ff80ab;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:5px 16px;border-radius:20px;margin-bottom:12px;}
+h1{font-size:clamp(19px,5.5vw,26px);font-weight:800;line-height:1.3;margin-bottom:8px}
+.sub{color:var(--muted);font-size:13px;line-height:1.5;max-width:340px;margin:0 auto;}
+.tagline{
+  background:rgba(255,128,171,0.06);border:1px solid rgba(255,128,171,0.2);
+  border-radius:10px;padding:12px 16px;margin:14px 0;
+  font-size:13px;color:rgba(255,255,255,0.75);line-height:1.6;
+  text-align:center;font-style:italic;
+}
+
+/* SCORE CARD */
+.score-card{
+  background:var(--surface);border:2px solid var(--border);
+  border-radius:18px;padding:20px;margin-bottom:18px;
+  text-align:center;transition:border-color .5s;
+  position:relative;overflow:hidden;
+}
+.score-card::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 50% 0%,rgba(255,128,171,0.05) 0%,transparent 70%);
+  pointer-events:none;
+}
+.score-emoji{font-size:48px;display:block;margin-bottom:8px;transition:all .4s;}
+.score-big{font-size:36px;font-weight:800;margin-bottom:4px;color:#6b6b80;transition:color .4s;}
+.score-label{font-size:14px;font-weight:700;margin-bottom:4px;transition:color .4s;}
+.score-sub{font-size:12px;color:var(--muted);margin-bottom:14px;}
+.progress-row{display:flex;gap:8px;margin-bottom:10px;}
+.prog-item{flex:1;text-align:center;}
+.prog-label{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:4px;}
+.prog-bar-wrap{height:8px;background:rgba(255,255,255,0.06);border-radius:4px;overflow:hidden;}
+.prog-bar{height:100%;border-radius:4px;width:0%;transition:width .5s cubic-bezier(.34,1.56,.64,1);}
+.prog-structure .prog-bar{background:var(--structure);}
+.prog-warmth .prog-bar{background:var(--warmth);}
+.prog-love .prog-bar{background:var(--love);}
+.prog-soul .prog-bar{background:var(--soul);}
+.prog-num{font-size:11px;font-weight:700;margin-top:3px;}
+.prog-structure .prog-num{color:var(--structure);}
+.prog-warmth .prog-num{color:var(--warmth);}
+.prog-love .prog-num{color:var(--love);}
+.prog-soul .prog-num{color:var(--soul);}
+
+/* SECTIONS */
+.section-header{
+  display:flex;align-items:center;gap:10px;padding:14px 0 10px;
+}
+.section-icon{font-size:20px;}
+.section-title-wrap{flex:1;}
+.section-title{font-size:13px;font-weight:800;}
+.section-desc{font-size:11px;color:var(--muted);margin-top:1px;}
+.section-badge{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:3px 10px;border-radius:6px;flex-shrink:0;}
+.badge-structure{background:rgba(74,158,255,0.12);color:var(--structure);}
+.badge-warmth{background:rgba(245,166,35,0.12);color:var(--warmth);}
+.badge-love{background:rgba(255,128,171,0.12);color:var(--love);}
+.badge-soul{background:rgba(168,240,64,0.12);color:var(--soul);}
+
+/* CHECKLIST ITEMS */
+.check-list{display:flex;flex-direction:column;gap:6px;margin-bottom:6px;}
+.check-item{
+  display:flex;align-items:flex-start;gap:12px;
+  background:var(--surface);border:1.5px solid var(--border);
+  border-radius:10px;padding:12px;cursor:pointer;
+  transition:border-color .2s,background .2s;
+  -webkit-tap-highlight-color:transparent;user-select:none;
+}
+.check-item.checked.structure{border-color:rgba(74,158,255,0.35);background:rgba(74,158,255,0.05);}
+.check-item.checked.warmth{border-color:rgba(245,166,35,0.35);background:rgba(245,166,35,0.05);}
+.check-item.checked.love{border-color:rgba(255,128,171,0.35);background:rgba(255,128,171,0.05);}
+.check-item.checked.soul{border-color:rgba(168,240,64,0.35);background:rgba(168,240,64,0.05);}
+.check-box{
+  width:22px;height:22px;border-radius:6px;
+  border:2px solid var(--border);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .2s;margin-top:1px;
+}
+.check-item.checked .check-box{background:#ff80ab;border-color:#ff80ab;}
+.check-box::after{content:'♡';font-size:12px;color:#000;display:none;}
+.check-item.checked .check-box::after{display:block;}
+.check-content{flex:1;min-width:0;}
+.check-label{font-size:13px;font-weight:600;margin-bottom:2px;}
+.check-hint{font-size:11px;color:var(--muted);line-height:1.4;}
+.check-pts{font-size:10px;font-weight:700;flex-shrink:0;margin-top:2px;color:var(--muted);}
+
+/* VERDICT */
+.verdict-card{
+  border-radius:var(--radius);padding:20px;
+  margin:8px 0 18px;display:none;
+}
+.verdict-card.show{display:block;}
+.verdict-emoji{font-size:44px;text-align:center;margin-bottom:10px;}
+.verdict-title{font-size:17px;font-weight:800;margin-bottom:8px;text-align:center;}
+.verdict-text{font-size:13px;color:rgba(255,255,255,0.75);line-height:1.7;margin-bottom:14px;}
+.highlight-row{display:flex;gap:8px;margin-bottom:14px;}
+.highlight-item{flex:1;background:rgba(255,255,255,0.04);border-radius:10px;padding:10px 8px;text-align:center;}
+.highlight-num{font-size:18px;font-weight:800;}
+.highlight-label{font-size:9px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-top:2px;}
+.strength-section{margin-bottom:12px;}
+.strength-title{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:8px;}
+.strength-item{font-size:12px;color:rgba(255,255,255,0.7);display:flex;gap:8px;margin-bottom:6px;line-height:1.5;}
+.growth-item{font-size:12px;color:var(--muted);display:flex;gap:8px;margin-bottom:6px;line-height:1.5;}
+.share-row{display:flex;gap:8px;justify-content:center;margin-top:16px;}
+.share-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:10px 16px;border-radius:9px;font-size:12px;font-weight:700;
+  cursor:pointer;border:none;transition:opacity .2s;
+  -webkit-tap-highlight-color:transparent;
+}
+.share-btn:active{opacity:.8;}
+.btn-copy{background:rgba(255,255,255,0.1);color:var(--text);}
+.btn-wa{background:#25d366;color:#fff;}
+.reset-btn{width:100%;background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:10px;padding:12px;font-size:13px;font-weight:700;color:var(--muted);cursor:pointer;margin-top:8px;-webkit-tap-highlight-color:transparent;}
+.reset-btn:active{opacity:.7;}
+
+/* FAQ + SEO */
+.section-label{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin:24px 0 12px;}
+.faq-list{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.faq-item{background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.faq-item summary{padding:12px 16px;font-size:13px;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;color:var(--text);-webkit-tap-highlight-color:transparent}
+.faq-item summary::after{content:'›';font-size:18px;color:#ff80ab;transition:transform .2s;flex-shrink:0;margin-left:8px}
+.faq-item[open] summary::after{transform:rotate(90deg)}
+.faq-item p{padding:0 16px 12px;font-size:12px;color:var(--muted);line-height:1.6}
+.seo-text{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin-bottom:12px}
+.seo-text h2{font-size:14px;font-weight:700;margin-bottom:10px;color:var(--text)}
+.seo-text p{font-size:12px;color:var(--muted);line-height:1.65;margin-bottom:10px}
+.seo-text p:last-child{margin-bottom:0}
+.tg-banner{background:linear-gradient(135deg,rgba(255,128,171,.09),rgba(255,128,171,.03));border:1px solid rgba(255,128,171,.28);border-radius:var(--radius);padding:18px;margin-top:20px;text-align:center;}
+.tg-banner p{font-size:13px;color:var(--muted);margin-bottom:12px;line-height:1.5}
+.tg-banner p strong{color:#ff80ab}
+.tg-btn{display:inline-flex;align-items:center;gap:8px;background:#ff80ab;color:#000;font-weight:800;font-size:13px;padding:12px 24px;border-radius:9px;text-decoration:none;transition:opacity .2s;}
+.tg-btn:active{opacity:.85}
+footer{text-align:center;margin-top:28px;font-size:11px;color:var(--muted);opacity:.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="header">
+    <div class="logo">DTB Academy</div>
+    <h1>🏡 I Made a House...<br>She Made a Home</h1>
+    <p class="sub">Real Life Edition — check what's in your space and discover your true Home Score</p>
+  </header>
+
+  <div class="tagline">"A house is built with walls and beams. A home is built with love and dreams."</div>
+
+  <!-- SCORE CARD -->
+  <div class="score-card" id="scoreCard">
+    <span class="score-emoji" id="scoreEmoji">🏠</span>
+    <div class="score-big" id="scoreBig">0%</div>
+    <div class="score-label" id="scoreLabel">Start checking things off</div>
+    <div class="score-sub" id="scoreSub">Tap each item that exists in your home</div>
+    <div class="progress-row">
+      <div class="prog-item prog-structure">
+        <div class="prog-label">Structure</div>
+        <div class="prog-bar-wrap"><div class="prog-bar" id="pb-structure"></div></div>
+        <div class="prog-num" id="pn-structure">0%</div>
+      </div>
+      <div class="prog-item prog-warmth">
+        <div class="prog-label">Warmth</div>
+        <div class="prog-bar-wrap"><div class="prog-bar" id="pb-warmth"></div></div>
+        <div class="prog-num" id="pn-warmth">0%</div>
+      </div>
+      <div class="prog-item prog-love">
+        <div class="prog-label">Love</div>
+        <div class="prog-bar-wrap"><div class="prog-bar" id="pb-love"></div></div>
+        <div class="prog-num" id="pn-love">0%</div>
+      </div>
+      <div class="prog-item prog-soul">
+        <div class="prog-label">Soul</div>
+        <div class="prog-bar-wrap"><div class="prog-bar" id="pb-soul"></div></div>
+        <div class="prog-num" id="pn-soul">0%</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="checklistWrap"><!-- Built by JS --></div>
+
+  <div class="verdict-card" id="verdictCard">
+    <div class="verdict-emoji" id="verdictEmoji" style="text-align:center"></div>
+    <div class="verdict-title" id="verdictTitle"></div>
+    <div class="highlight-row" id="highlightRow"></div>
+    <div class="verdict-text" id="verdictText"></div>
+    <div class="strength-section">
+      <div class="strength-title">✨ Your Strengths</div>
+      <div id="strengthItems"></div>
+    </div>
+    <div class="strength-section">
+      <div class="strength-title">💛 To Grow Into</div>
+      <div id="growthItems"></div>
+    </div>
+    <div class="share-row">
+      <button class="share-btn btn-copy" onclick="copyScore()">📋 Copy Score</button>
+      <button class="share-btn btn-wa" onclick="shareWA()">💬 Share</button>
+    </div>
+  </div>
+
+  <button class="reset-btn" onclick="resetAll()">↺ Reset checklist</button>
+
+  <section>
+    <div class="section-label">Frequently Asked Questions</div>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>What is the difference between a house and a home?</summary>
+        <p>A house is a physical structure — four walls, a roof, utilities. A home is an emotional experience. You feel safe in a house; you feel yourself in a home. A home reflects who you are: your relationships, your memories, your personality, and the deliberate care you've put into the space. You can live in a house for years without it feeling like home, and you can feel at home in a rented room within days.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How do you make a house feel like a home?</summary>
+        <p>The quickest wins: display photos of people you love, add one candle or warm lamp, put a plant on a windowsill, hang something on the walls that means something to you, and make a dedicated corner that's purely yours — a reading chair, a coffee nook, a hobby table. Research consistently shows that personal objects and warm lighting are the two fastest ways to shift how a space feels.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Why does a house feel cold or empty?</summary>
+        <p>Cold spaces typically lack three things: personal objects (photos, art, keepsakes), warm lighting (overhead lights are too harsh — use lamps and candles), and soft textures (rugs, cushions, throws). Minimalism can be beautiful but needs warmth. A space that could belong to anyone feels like it belongs to no one.</p>
+      </details>
+      <details class="faq-item">
+        <summary>What makes a home feel cozy?</summary>
+        <p>Coziness (the Danish call it "hygge") comes from: layered warm lighting (no single overhead bulb), soft textures (rugs, throw blankets, cushions), scent (candles, coffee, fresh bread), a dedicated gathering area where people naturally sit together, and personal touches that make the space feel inhabited and loved. Temperature also matters — a slightly warm room consistently scores higher in comfort surveys.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Can a rented apartment feel like a home?</summary>
+        <p>Absolutely. Home is about your relationship with the space, not ownership. Renters who hang photos, add rugs over hard floors, use warm bulbs instead of fluorescent ones, and invest in a few meaningful objects consistently report feeling more "at home" than owners who leave their space sterile. You don't need to own walls to make them yours.</p>
+      </details>
+    </div>
+    <div class="seo-text">
+      <h2>Is Your Home Really a Home? Take the Honest Checklist</h2>
+      <p>The difference between a house and a home isn't the mortgage, the size, or the number of rooms. It's the accumulation of deliberate choices that say: someone lives here, and they care. A gallery wall of family photos. The smell of something familiar cooking. A corner chair that's specifically yours. A throw blanket that's too worn to be pretty but too loved to throw away.</p>
+      <p>This checklist tracks four dimensions of "home-ness": Structure (the physical space works for your life), Warmth (the space feels comfortable and inviting), Love (relationships and connection are visibly woven into the space), and Soul (there's something here that could only belong to you). Most spaces score high on Structure and low on Soul — those are the "beautiful apartment, doesn't feel like home" spaces.</p>
+      <p>The goal of this tool isn't to make you feel bad about your space. It's to give you a honest, specific picture of what's already wonderful about where you live, and three or four concrete ideas for the things that would take it from house to home. Share it with someone you live with — the gaps you identify together are the best home projects you'll ever take on.</p>
+    </div>
+  </section>
+
+  <div class="tg-banner">
+    <p>Life is about more than just finances. For <strong>money mindset, lifestyle strategies, and daily motivation</strong> join our Telegram.</p>
+    <a href="https://t.me/DTB_Academy" target="_blank" rel="noopener noreferrer" class="tg-btn">💛 Join DTB Academy Free →</a>
+  </div>
+  <footer>© DTB Academy · Free tools, no catch</footer>
+</div>
+
+<script>
+const SECTIONS = [
+  {
+    title:'Structure & Function',
+    icon:'🏗️',
+    desc:'The physical foundation that makes life possible here',
+    type:'structure',
+    badge:'Structure',
+    items:[
+      {label:'Every room serves a clear purpose',hint:'You know what each room is for and it actually gets used',pts:3},
+      {label:'You sleep well here',hint:'Comfortable bed, good temperature, right darkness level',pts:4},
+      {label:'The kitchen works for how you cook',hint:'Layout, storage, and tools match how you actually cook',pts:3},
+      {label:'Natural light in main living areas',hint:'At least the main room gets good daylight',pts:3},
+      {label:'A place for everything you own',hint:'Organized storage — most things have a designated spot',pts:3},
+      {label:'Working, comfortable heating/cooling',hint:'Temperature is controllable and it\'s not a fight to get comfortable',pts:3},
+    ]
+  },
+  {
+    title:'Comfort & Warmth',
+    icon:'🕯️',
+    desc:'The feeling that makes people want to stay',
+    type:'warmth',
+    badge:'Warmth',
+    items:[
+      {label:'Warm lighting (not just overheads)',hint:'At least one lamp, candle, or warm-toned light source',pts:4},
+      {label:'Soft textures — rugs, cushions, throws',hint:'Something soft underfoot or to reach for on the couch',pts:4},
+      {label:'A scent you associate with home',hint:'Candle, diffuser, fresh flowers, or just how the place smells',pts:4},
+      {label:'A favourite seat or spot that\'s "yours"',hint:'One place in the home that\'s specifically where you decompress',pts:5},
+      {label:'Plants or flowers somewhere',hint:'At least one living plant anywhere in the space',pts:4},
+      {label:'The temperature feels right most of the time',hint:'You\'re rarely too cold or too hot in your main spaces',pts:3},
+      {label:'Music or ambient sound happens here',hint:'You play music, have background sound — the space has a "voice"',pts:3},
+    ]
+  },
+  {
+    title:'Love & Connection',
+    icon:'💛',
+    desc:'Evidence that people and relationships live here',
+    type:'love',
+    badge:'Love',
+    items:[
+      {label:'Photos of people you love on display',hint:'At least 3 framed or displayed photos of people who matter',pts:5},
+      {label:'A place where people naturally gather',hint:'A table, a couch corner — somewhere people end up together',pts:5},
+      {label:'You cook for others here',hint:'You\'ve made food for someone else in this space',pts:4},
+      {label:'There\'s a "welcome" quality at the entrance',hint:'Something near the door — a mat, a plant, a lamp, hooks',pts:4},
+      {label:'Guests feel comfortable here',hint:'People relax when they visit — they put their feet up',pts:4},
+      {label:'A child, partner, or pet leaves traces here',hint:'Toys, shared clutter, a pet bed — someone else\'s life is here too',pts:5},
+      {label:'You\'ve cooked a special meal here',hint:'One meal that mattered — birthday, first date, celebration',pts:4},
+    ]
+  },
+  {
+    title:'Soul & Personality',
+    icon:'✨',
+    desc:'The irreplaceable parts — the things only you would have',
+    type:'soul',
+    badge:'Soul',
+    items:[
+      {label:'Art on the walls you chose because you love it',hint:'Not IKEA filler — something you picked because it moves you',pts:5},
+      {label:'An object with a story',hint:'Something that has a memory or history — a trip, a gift, an heirloom',pts:5},
+      {label:'A shelf, nook, or corner that\'s purely yours',hint:'A reading corner, a hobby table, a collection display — your space',pts:5},
+      {label:'Books, records, or creative objects displayed',hint:'Physical evidence of your interests and inner life',pts:4},
+      {label:'Something handmade in the space',hint:'DIY, a gift someone made you, or something you made yourself',pts:5},
+      {label:'The space looks like YOU live here',hint:'A stranger walking in would learn something about who you are',pts:6},
+      {label:'You\'ve changed or improved something since moving in',hint:'Painted a wall, rearranged furniture, added something — you shaped it',pts:5},
+      {label:'You feel genuinely happy when you come home',hint:'Walking through the door gives you a positive feeling, most days',pts:6},
+    ]
+  }
+];
+
+const state = {};
+
+function buildChecklist(){
+  const wrap = document.getElementById('checklistWrap');
+  wrap.innerHTML = '';
+  SECTIONS.forEach((sec,si)=>{
+    const el = document.createElement('div');
+    el.style.marginBottom = '18px';
+    el.innerHTML = `
+      <div class="section-header">
+        <span class="section-icon">${sec.icon}</span>
+        <div class="section-title-wrap">
+          <div class="section-title">${sec.title}</div>
+          <div class="section-desc">${sec.desc}</div>
+        </div>
+        <span class="section-badge badge-${sec.type}">${sec.badge}</span>
+      </div>
+      <div class="check-list">
+        ${sec.items.map((item,ii)=>{
+          const key = `${si}-${ii}`;
+          const checked = state[key] ? 'checked' : '';
+          return `
+            <div class="check-item ${sec.type} ${checked}" id="ci-${key}" onclick="toggle('${key}','${sec.type}')">
+              <div class="check-box"></div>
+              <div class="check-content">
+                <div class="check-label">${item.label}</div>
+                <div class="check-hint">${item.hint}</div>
+              </div>
+              <div class="check-pts">+${item.pts}</div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
+    wrap.appendChild(el);
+  });
+}
+
+function toggle(key, type){
+  state[key] = !state[key];
+  const el = document.getElementById(`ci-${key}`);
+  el.classList.toggle('checked', state[key]);
+  updateScore();
+  saveState();
+}
+
+function getPoints(){
+  const scores = {structure:{pts:0,max:0},warmth:{pts:0,max:0},love:{pts:0,max:0},soul:{pts:0,max:0}};
+  SECTIONS.forEach((sec,si)=>{
+    sec.items.forEach((item,ii)=>{
+      scores[sec.type].max += item.pts;
+      if(state[`${si}-${ii}`]) scores[sec.type].pts += item.pts;
+    });
+  });
+  let total=0,totalMax=0;
+  Object.values(scores).forEach(s=>{total+=s.pts;totalMax+=s.max;});
+  return {scores,total,totalMax};
+}
+
+function updateScore(){
+  const {scores,total,totalMax} = getPoints();
+  const pct = Math.round((total/totalMax)*100);
+
+  document.getElementById('scoreBig').textContent = pct + '%';
+
+  // Update 4 progress bars
+  ['structure','warmth','love','soul'].forEach(t=>{
+    const s = scores[t];
+    const p = s.max > 0 ? Math.round((s.pts/s.max)*100) : 0;
+    document.getElementById(`pb-${t}`).style.width = p + '%';
+    document.getElementById(`pn-${t}`).textContent = p + '%';
+  });
+
+  let emoji, label, sub, color;
+  if(pct===0){emoji='🏠';label='Start checking things off';sub='Tap each item that exists in your home';color='#6b6b80';}
+  else if(pct<20){emoji='📦';label='A space to sleep and store things';sub='Functional, but not yet a home';color='#4a9eff';}
+  else if(pct<35){emoji='🏚️';label='A basic living space';sub='You\'re here, but you haven\'t settled in yet';color='#4a9eff';}
+  else if(pct<50){emoji='🏠';label='Getting comfortable';sub='Some warmth and personality showing through';color='#f5a623';}
+  else if(pct<65){emoji='🏡';label='This is becoming a home';sub='Real presence and care visible in this space';color='#f5a623';}
+  else if(pct<80){emoji='💛';label='A real home';sub='This space has warmth, love, and character';color='#ff80ab';}
+  else if(pct<95){emoji='🌟';label='A deeply loved home';sub='Every room tells your story — this is a life well lived';color='#ff80ab';}
+  else{emoji='👑';label='A Perfect Home — Full Heart Score';sub='This space is alive with love, warmth, and soul';color='#a8f040';}
+
+  document.getElementById('scoreEmoji').textContent = emoji;
+  document.getElementById('scoreLabel').textContent = label;
+  document.getElementById('scoreLabel').style.color = color;
+  document.getElementById('scoreSub').textContent = sub;
+  document.getElementById('scoreBig').style.color = color;
+
+  if(total > 0){
+    showVerdict(pct, scores);
+    document.getElementById('verdictCard').classList.add('show');
+  } else {
+    document.getElementById('verdictCard').classList.remove('show');
+  }
+}
+
+function showVerdict(pct, scores){
+  const vc = document.getElementById('verdictCard');
+
+  let emoji,title,text,strengths,growth,bg,color;
+
+  const structPct = scores.structure.max>0?Math.round(scores.structure.pts/scores.structure.max*100):0;
+  const warmthPct = scores.warmth.max>0?Math.round(scores.warmth.pts/scores.warmth.max*100):0;
+  const lovePct = scores.love.max>0?Math.round(scores.love.pts/scores.love.max*100):0;
+  const soulPct = scores.soul.max>0?Math.round(scores.soul.pts/scores.soul.max*100):0;
+
+  if(pct<25){
+    emoji='📦';title='A Place to Sleep — Not Yet a Home';
+    text='Your space is functional, but it hasn\'t been loved yet. That\'s okay — every home starts here. The good news: a few small, intentional additions can shift everything.';
+    strengths=['You have a space that works for daily life'];
+    growth=['Add one warm lamp to replace an overhead light tonight','Display one photo of someone you love','Buy one plant — even a small succulent changes a space'];
+    bg='rgba(74,158,255,0.07)';color='#4a9eff';
+  } else if(lovePct<30 && soulPct<30){
+    emoji='🏗️';title='Well Structured, Missing Warmth';
+    text='Your space is organized and functional — you\'ve done the structural work. But the love and soul scores suggest the space still feels like it could belong to anyone. The infrastructure is there. Now it needs your heart in it.';
+    strengths=['Great foundations and practical setup','Well organized and functional'];
+    growth=['Hang art you genuinely love (not stock prints)','Add photos of people who matter to you','Create one corner that\'s purely, selfishly yours'];
+    bg='rgba(74,158,255,0.07)';color='#4a9eff';
+  } else if(pct<50){
+    emoji='🏠';title='Comfort is Growing';
+    text='There\'s something here. You\'ve added warmth and made the space yours in some ways — but it\'s not fully settled yet. You\'re in transition from "where I live" to "home."';
+    strengths=['Warmth and personality starting to show','Deliberate choices visible in the space'];
+    growth=['Focus on the Soul score — add objects with stories','Make sure someone else\'s life is visible here too','One handmade or meaningful object changes the whole energy'];
+    bg='rgba(245,166,35,0.07)';color='#f5a623';
+  } else if(pct<70){
+    emoji='🏡';title='This is Becoming a Home';
+    text='You can feel it when you walk in — someone lives here, and they care. Warmth, some love, some personality. This space has weight to it. A few more intentional touches and it\'s fully home.';
+    strengths=['Clear warmth and comfort established','Love and connection visible in the space','You\'ve made deliberate choices about how this place feels'];
+    growth=['Deepen the Soul score — what makes this only yours?','Can someone tell your story from looking around?','Add one more gathering-friendly element'];
+    bg='rgba(245,166,35,0.07)';color='#f5a623';
+  } else if(pct<85){
+    emoji='💛';title='A Real, Loved Home';
+    text='This is a home. You can feel it. The structure works, there\'s warmth in every room, people feel welcome here, and your personality is woven into the walls. You didn\'t just move into a space — you transformed it.';
+    strengths=['All four dimensions showing strong scores','Real personality and soul visible throughout','People feel genuinely comfortable and welcome here'];
+    growth=['Keep adding layers — homes deepen over time','Document it — take photos now, you\'ll treasure them later'];
+    bg='rgba(255,128,171,0.07)';color='#ff80ab';
+  } else {
+    emoji='🌟';title='A Deeply Loved Home — Full Heart';
+    text='This is rare. Walking into a home like this feels like being held. Every object has a reason, every corner has a story, and the whole space says: someone lives here fully, with love and intention. This is the difference between existing and living.';
+    strengths=['Near-perfect scores across all four dimensions','A space that tells your story completely','Warmth, love, and soul integrated throughout'];
+    growth=['Share it — homes like this inspire others','Teach someone else how to build what you\'ve built'];
+    bg='rgba(168,240,64,0.07)';color='#a8f040';
+  }
+
+  vc.style.background = bg;
+  vc.style.border = `1px solid ${color}33`;
+  document.getElementById('verdictEmoji').textContent = emoji;
+  document.getElementById('verdictTitle').textContent = title;
+  document.getElementById('verdictTitle').style.color = color;
+  document.getElementById('verdictText').textContent = text;
+
+  document.getElementById('highlightRow').innerHTML = [
+    {label:'Structure',val:structPct+'%',color:'var(--structure)'},
+    {label:'Warmth',val:warmthPct+'%',color:'var(--warmth)'},
+    {label:'Love',val:lovePct+'%',color:'var(--love)'},
+    {label:'Soul',val:soulPct+'%',color:'var(--soul)'},
+  ].map(h=>`
+    <div class="highlight-item">
+      <div class="highlight-num" style="color:${h.color}">${h.val}</div>
+      <div class="highlight-label">${h.label}</div>
+    </div>
+  `).join('');
+
+  document.getElementById('strengthItems').innerHTML = strengths.map(s=>`<div class="strength-item">✨ ${s}</div>`).join('');
+  document.getElementById('growthItems').innerHTML = growth.map(g=>`<div class="growth-item">💡 ${g}</div>`).join('');
+}
+
+function copyScore(){
+  const {scores,total,totalMax} = getPoints();
+  const pct = Math.round((total/totalMax)*100);
+  const text = `My Home Score: ${pct}% 🏡\nStructure: ${Math.round(scores.structure.pts/scores.structure.max*100)}% · Warmth: ${Math.round(scores.warmth.pts/scores.warmth.max*100)}% · Love: ${Math.round(scores.love.pts/scores.love.max*100)}% · Soul: ${Math.round(scores.soul.pts/scores.soul.max*100)}%\nCheck yours → https://varsansri.github.io/house-to-home-real-life/`;
+  navigator.clipboard.writeText(text).then(()=>alert('Copied!')).catch(()=>alert('Score: '+pct+'%'));
+}
+
+function shareWA(){
+  const {total,totalMax} = getPoints();
+  const pct = Math.round((total/totalMax)*100);
+  const text = encodeURIComponent(`I scored ${pct}% on the House vs Home test 🏡\nSee if YOUR place is a house or a home → https://varsansri.github.io/house-to-home-real-life/`);
+  window.open(`https://wa.me/?text=${text}`,'_blank');
+}
+
+function resetAll(){
+  Object.keys(state).forEach(k=>delete state[k]);
+  localStorage.removeItem('rl_home_state');
+  buildChecklist();
+  updateScore();
+}
+
+function saveState(){
+  localStorage.setItem('rl_home_state', JSON.stringify(state));
+}
+
+function loadState(){
+  try{
+    const saved = JSON.parse(localStorage.getItem('rl_home_state')||'{}');
+    Object.assign(state, saved);
+  }catch(e){}
+}
+
+loadState();
+buildChecklist();
+updateScore();
+</script>
+</body>
+</html>
